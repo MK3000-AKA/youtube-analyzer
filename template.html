@@ -5,173 +5,260 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{VIDEO_TITLE}} - YouTube视频分析报告</title>
     <style>
+        :root {
+            --bg-page: #09090b;
+            --bg-surface: #111115;
+            --bg-elevated: #18181e;
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --border-strong: rgba(255, 255, 255, 0.14);
+            --text-primary: #f4f4f5;
+            --text-secondary: #a1a1aa;
+            --text-muted: #71717a;
+            --accent: #f43f5e;
+            --accent-soft: rgba(244, 63, 94, 0.12);
+            --blue: #38bdf8;
+            --blue-soft: rgba(56, 189, 248, 0.12);
+            --green: #10b981;
+            --green-soft: rgba(16, 185, 129, 0.12);
+            --amber: #f59e0b;
+            --amber-soft: rgba(245, 158, 11, 0.12);
+            --purple: #c084fc;
+            --purple-soft: rgba(192, 132, 252, 0.12);
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+        }
+
         * { box-sizing: border-box; margin: 0; padding: 0; }
+
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            background: #0f0f0f;
-            color: #e0e0e0;
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', sans-serif;
+            background: var(--bg-page);
+            color: var(--text-primary);
+            line-height: 1.65;
             min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            font-variant-numeric: tabular-nums;
         }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        /* 1. Hero — 与下方正文严格同宽居中对齐 */
         .hero {
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
-            padding: 48px 32px 32px;
-            border-bottom: 1px solid #333;
+            position: relative;
+            padding: 52px 0 38px;
+            background:
+                radial-gradient(ellipse 80% 60% at 50% -10%, rgba(244, 63, 94, 0.12), transparent 70%),
+                radial-gradient(ellipse 60% 50% at 85% 10%, rgba(56, 189, 248, 0.08), transparent 60%),
+                linear-gradient(180deg, #0e0e13 0%, var(--bg-page) 100%);
+            border-bottom: 1px solid var(--border-subtle);
+            margin-bottom: 36px;
         }
+
+        .hero-top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
         .hero-tag {
-            display: inline-block;
-            background: #ff0000;
-            color: white;
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 1.5px;
-            padding: 4px 10px;
-            border-radius: 4px;
-            margin-bottom: 16px;
-            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent-soft);
+            color: #fda4af;
+            border: 1px solid rgba(244, 63, 94, 0.28);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            padding: 5px 12px;
+            border-radius: 999px;
         }
+
+        .hero-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-primary);
+            text-decoration: none;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-strong);
+            padding: 6px 14px;
+            border-radius: 999px;
+            transition: all 0.2s ease;
+        }
+        .hero-link:hover {
+            border-color: var(--accent);
+            background: rgba(244, 63, 94, 0.1);
+        }
+
         .hero h1 {
-            font-size: 28px;
+            font-size: 32px;
             font-weight: 700;
-            color: #fff;
-            line-height: 1.3;
-            max-width: 800px;
-            margin-bottom: 12px;
+            letter-spacing: -0.025em;
+            color: #ffffff;
+            line-height: 1.25;
+            margin-bottom: 16px;
         }
+
         .hero-meta {
             display: flex;
             flex-wrap: wrap;
-            gap: 16px;
-            margin-top: 16px;
-            color: #aaa;
+            gap: 10px 20px;
+            color: var(--text-secondary);
             font-size: 13px;
         }
-        .hero-meta span { display: flex; align-items: center; gap: 6px; }
+        .hero-meta span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .hero-meta a { color: #fda4af; text-decoration: none; }
+        .hero-meta a:hover { text-decoration: underline; }
 
-        .container { max-width: 1100px; margin: 0 auto; padding: 32px 24px; }
-
-        /* Stats Grid */
+        /* 2. Stats Grid */
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 16px;
-            margin-bottom: 36px;
+            gap: 14px;
+            margin-bottom: 40px;
         }
         .stat-card {
-            background: #1a1a1a;
-            border: 1px solid #2a2a2a;
-            border-radius: 12px;
-            padding: 20px;
-            text-align: center;
-            transition: border-color 0.2s;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 20px 18px;
+            text-align: left;
+            transition: border-color 0.2s, transform 0.2s;
         }
-        .stat-card:hover { border-color: #ff0000; }
-        .stat-icon { font-size: 28px; margin-bottom: 8px; }
+        .stat-card:hover {
+            border-color: var(--border-strong);
+            transform: translateY(-2px);
+        }
+        .stat-icon { font-size: 20px; margin-bottom: 10px; opacity: 0.9; }
         .stat-value {
             font-size: 26px;
             font-weight: 700;
-            color: #fff;
+            letter-spacing: -0.02em;
+            color: #ffffff;
             margin-bottom: 4px;
         }
-        .stat-label { font-size: 12px; color: #888; text-transform: uppercase; letter-spacing: 0.8px; }
+        .stat-label { font-size: 12px; color: var(--text-muted); letter-spacing: 0.04em; }
 
         /* Section */
-        .section { margin-bottom: 36px; }
+        .section { margin-bottom: 42px; }
         .section-title {
             font-size: 18px;
             font-weight: 700;
-            color: #fff;
-            margin-bottom: 16px;
-            padding-bottom: 10px;
-            border-bottom: 2px solid #ff0000;
+            letter-spacing: -0.01em;
+            color: #ffffff;
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-subtle);
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
         }
 
         /* Content Summary */
         .content-box {
-            background: #1a1a1a;
-            border: 1px solid #2a2a2a;
-            border-radius: 12px;
-            padding: 24px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 26px;
         }
         .feature-list {
             list-style: none;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 12px;
-            margin-top: 12px;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 14px;
+            margin-top: 16px;
         }
         .feature-list li {
-            background: #242424;
-            border-radius: 8px;
-            padding: 12px 16px;
-            border-left: 3px solid #ff0000;
-            font-size: 14px;
-            color: #ccc;
-            line-height: 1.5;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 15px 18px;
+            border-left: 2px solid var(--accent);
+            font-size: 13.5px;
+            color: var(--text-secondary);
+            line-height: 1.65;
         }
-        .feature-list li strong { color: #fff; display: block; margin-bottom: 2px; }
+        .feature-list li strong { color: #ffffff; display: block; margin-bottom: 4px; font-size: 14px; }
 
         /* Sentiment */
         .sentiment-bar-wrap {
-            background: #1a1a1a;
-            border: 1px solid #2a2a2a;
-            border-radius: 12px;
-            padding: 24px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 24px 26px;
         }
         .sentiment-row {
             display: flex;
             align-items: center;
-            gap: 12px;
-            margin-bottom: 16px;
+            gap: 14px;
+            margin-bottom: 14px;
         }
         .sentiment-row:last-child { margin-bottom: 0; }
-        .s-label { width: 70px; font-size: 13px; color: #bbb; flex-shrink: 0; }
-        .s-bar-bg { flex: 1; height: 10px; background: #2a2a2a; border-radius: 99px; overflow: hidden; }
+        .s-label { width: 92px; font-size: 13px; color: var(--text-secondary); flex-shrink: 0; }
+        .s-bar-bg { flex: 1; height: 8px; background: rgba(255,255,255,0.06); border-radius: 99px; overflow: hidden; }
         .s-bar { height: 100%; border-radius: 99px; }
-        .s-bar.positive { background: linear-gradient(90deg, #22c55e, #16a34a); }
-        .s-bar.neutral { background: linear-gradient(90deg, #f59e0b, #d97706); }
-        .s-bar.negative { background: linear-gradient(90deg, #ef4444, #dc2626); }
-        .s-pct { width: 40px; text-align: right; font-size: 13px; font-weight: 600; color: #fff; }
+        .s-bar.positive { background: var(--green); }
+        .s-bar.neutral { background: var(--amber); }
+        .s-bar.negative { background: var(--accent); }
+        .s-pct { width: 46px; text-align: right; font-size: 13px; font-weight: 600; color: #fff; }
 
         .sentiment-summary {
-            margin-top: 20px;
+            margin-top: 22px;
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 12px;
             text-align: center;
         }
-        .s-sum-card { background: #242424; border-radius: 10px; padding: 14px; }
-        .s-sum-card .s-emoji { font-size: 24px; }
-        .s-sum-card .s-num { font-size: 20px; font-weight: 700; color: #fff; }
-        .s-sum-card .s-desc { font-size: 11px; color: #888; margin-top: 2px; }
+        .s-sum-card {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 16px;
+        }
+        .s-sum-card .s-emoji { font-size: 22px; }
+        .s-sum-card .s-num { font-size: 20px; font-weight: 700; color: #fff; margin-top: 4px; }
+        .s-sum-card .s-desc { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
 
         /* Engagement Rate */
         .engagement-box {
-            background: linear-gradient(135deg, #1a1a2e, #0f3460);
-            border: 1px solid #334;
-            border-radius: 12px;
-            padding: 24px;
+            background: linear-gradient(135deg, rgba(24, 24, 32, 0.9), rgba(17, 17, 21, 0.95));
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 24px 28px;
             display: flex;
             align-items: center;
-            gap: 24px;
+            gap: 28px;
             flex-wrap: wrap;
         }
         .eng-circle {
-            width: 100px;
-            height: 100px;
+            width: 96px;
+            height: 96px;
             border-radius: 50%;
-            background: conic-gradient(#ff0000 0% {{ENGAGEMENT_PCT}}%, #2a2a2a {{ENGAGEMENT_PCT}}% 100%);
+            background: conic-gradient(var(--accent) 0% {{ENGAGEMENT_PCT}}%, rgba(255,255,255,0.08) {{ENGAGEMENT_PCT}}% 100%);
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
         }
         .eng-circle-inner {
-            width: 76px;
-            height: 76px;
-            background: #1a1a2e;
+            width: 78px;
+            height: 78px;
+            background: var(--bg-surface);
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -179,48 +266,59 @@
             flex-direction: column;
         }
         .eng-pct { font-size: 18px; font-weight: 700; color: #fff; }
-        .eng-sub { font-size: 9px; color: #aaa; }
-        .eng-desc { flex: 1; }
-        .eng-desc h3 { font-size: 16px; color: #fff; margin-bottom: 6px; }
-        .eng-desc p { font-size: 13px; color: #aaa; line-height: 1.6; }
+        .eng-sub { font-size: 10px; color: var(--text-muted); }
+        .eng-desc { flex: 1; min-width: 240px; }
+        .eng-desc h3 { font-size: 16px; color: #fff; margin-bottom: 6px; font-weight: 600; }
+        .eng-desc p { font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
 
         /* Topics */
         .topics-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
             gap: 14px;
         }
         .topic-card {
-            background: #1a1a1a;
-            border: 1px solid #2a2a2a;
-            border-radius: 12px;
-            padding: 18px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 20px;
         }
-        .topic-card .t-icon { font-size: 22px; margin-bottom: 8px; }
-        .topic-card .t-name { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 4px; }
-        .topic-card .t-count { font-size: 12px; color: #ff6b6b; margin-bottom: 8px; }
-        .topic-card .t-desc { font-size: 12px; color: #999; line-height: 1.5; }
+        .topic-card .t-icon { font-size: 20px; margin-bottom: 8px; }
+        .topic-card .t-name { font-size: 14.5px; font-weight: 600; color: #fff; margin-bottom: 4px; }
+        .topic-card .t-count { font-size: 12px; color: #fda4af; margin-bottom: 8px; }
+        .topic-card .t-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
 
         /* Top Comments */
         .comments-list { display: flex; flex-direction: column; gap: 14px; }
         .comment-card {
-            background: #1a1a1a;
-            border: 1px solid #2a2a2a;
-            border-radius: 12px;
-            padding: 18px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 20px;
         }
         .comment-header {
             display: flex;
             justify-content: space-between;
-            align-items: flex-start;
+            align-items: center;
             margin-bottom: 10px;
         }
-        .comment-author { font-weight: 600; color: #fff; font-size: 14px; }
-        .comment-date { font-size: 11px; color: #666; }
-        .comment-text { font-size: 14px; color: #ccc; line-height: 1.6; }
+        .comment-author { font-weight: 600; color: #fff; font-size: 13.5px; }
+        .comment-date { font-size: 12px; color: var(--text-muted); }
+        .comment-text { font-size: 13.5px; color: var(--text-secondary); line-height: 1.65; }
+        .comment-zh {
+            margin-top: 10px;
+            font-size: 14px;
+            color: var(--text-primary);
+            line-height: 1.65;
+            background: var(--bg-elevated);
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            border-left: 2px solid var(--blue);
+        }
         .comment-footer {
             display: flex;
-            gap: 16px;
+            gap: 10px;
+            flex-wrap: wrap;
             margin-top: 12px;
         }
         .comment-badge {
@@ -229,20 +327,22 @@
             gap: 5px;
             font-size: 12px;
             padding: 3px 10px;
-            border-radius: 20px;
+            border-radius: 999px;
+            font-weight: 500;
         }
-        .badge-likes { background: #1e3a2f; color: #4ade80; }
-        .badge-replies { background: #1e2a3a; color: #60a5fa; }
-        .badge-positive { background: #1e3a2f; color: #4ade80; }
-        .badge-technical { background: #2a1e3a; color: #c084fc; }
-        .badge-neutral { background: #3a2e1e; color: #fbbf24; }
+        .badge-likes { background: var(--green-soft); color: #6ee7b7; }
+        .badge-replies { background: var(--blue-soft); color: #7dd3fc; }
+        .badge-positive { background: var(--green-soft); color: #6ee7b7; }
+        .badge-technical { background: var(--purple-soft); color: #d8b4fe; }
+        .badge-negative { background: var(--accent-soft); color: #fda4af; }
+        .badge-neutral { background: var(--amber-soft); color: #fcd34d; }
 
         /* Keywords */
         .keyword-cloud {
-            background: #1a1a1a;
-            border: 1px solid #2a2a2a;
-            border-radius: 12px;
-            padding: 24px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 22px 24px;
             display: flex;
             flex-wrap: wrap;
             gap: 10px;
@@ -250,66 +350,76 @@
         }
         .keyword {
             padding: 6px 14px;
-            border-radius: 20px;
-            font-weight: 600;
+            border-radius: 999px;
+            font-weight: 500;
+            border: 1px solid var(--border-subtle);
             cursor: default;
-            transition: transform 0.15s;
+            transition: transform 0.15s ease, border-color 0.15s ease;
         }
-        .keyword:hover { transform: scale(1.08); }
-        .kw-1 { background: #ff0000; color: #fff; font-size: 18px; }
-        .kw-2 { background: #cc0000; color: #fff; font-size: 16px; }
-        .kw-3 { background: #991a1a; color: #fff; font-size: 14px; }
-        .kw-4 { background: #2a2a2a; color: #ccc; font-size: 13px; }
-        .kw-5 { background: #222; color: #999; font-size: 12px; }
+        .keyword:hover { transform: translateY(-1px); border-color: var(--border-strong); }
+        .kw-1 { background: var(--accent-soft); border-color: rgba(244, 63, 94, 0.35); color: #fecdd3; font-size: 15px; font-weight: 600; }
+        .kw-2 { background: var(--blue-soft); border-color: rgba(56, 189, 248, 0.3); color: #bae6fd; font-size: 14px; }
+        .kw-3 { background: var(--bg-elevated); color: #e4e4e7; font-size: 13px; }
+        .kw-4 { background: transparent; color: var(--text-secondary); font-size: 12.5px; }
+        .kw-5 { background: transparent; color: var(--text-muted); font-size: 12px; }
 
         /* Insights */
         .insights-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 14px;
         }
         .insight-card {
-            background: #1a1a1a;
-            border: 1px solid #2a2a2a;
-            border-radius: 12px;
-            padding: 20px;
-            border-top: 3px solid;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 20px 22px;
+            border-top: 2px solid;
         }
-        .insight-card.green { border-top-color: #22c55e; }
-        .insight-card.yellow { border-top-color: #f59e0b; }
-        .insight-card.red { border-top-color: #ef4444; }
-        .insight-card.blue { border-top-color: #3b82f6; }
-        .insight-icon { font-size: 24px; margin-bottom: 8px; }
-        .insight-title { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 8px; }
-        .insight-text { font-size: 13px; color: #999; line-height: 1.6; }
+        .insight-card.green { border-top-color: var(--green); }
+        .insight-card.yellow { border-top-color: var(--amber); }
+        .insight-card.red { border-top-color: var(--accent); }
+        .insight-card.blue { border-top-color: var(--blue); }
+        .insight-icon { font-size: 20px; margin-bottom: 8px; }
+        .insight-title { font-size: 14.5px; font-weight: 600; color: #fff; margin-bottom: 8px; }
+        .insight-text { font-size: 13.5px; color: var(--text-secondary); line-height: 1.65; }
 
         /* Footer */
         .footer {
             text-align: center;
-            padding: 32px 24px;
-            color: #555;
-            font-size: 12px;
-            border-top: 1px solid #222;
+            padding: 32px 24px 48px;
+            color: var(--text-muted);
+            font-size: 12.5px;
+            border-top: 1px solid var(--border-subtle);
+            margin-top: 20px;
         }
-        .footer a { color: #ff0000; text-decoration: none; }
+        .footer a { color: #fda4af; text-decoration: none; }
+        .footer a:hover { text-decoration: underline; }
 
-        @media (max-width: 600px) {
-            .hero h1 { font-size: 20px; }
+        @media (max-width: 720px) {
+            .container { padding: 0 18px; }
+            .hero h1 { font-size: 22px; }
             .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .sentiment-summary { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
 
 <div class="hero">
-    <div class="hero-tag">📺 YouTube 分析报告</div>
-    <h1>{{VIDEO_TITLE}}</h1>
-    <div class="hero-meta">
-        <span>👤 {{CHANNEL_NAME}}</span>
-        <span>📅 {{PUBLISH_DATE}}</span>
-        <span>⏱ {{DURATION}}</span>
-        <span>🎓 {{CATEGORY}}</span>
-        <span>🔗 <a href="{{VIDEO_URL}}" style="color:#ff6b6b;" target="_blank">查看原视频</a></span>
+    <div class="container">
+        <div class="hero-top-bar">
+            <div class="hero-tag">📺 YouTube 分析报告</div>
+            <a class="hero-link" href="{{VIDEO_URL}}" target="_blank">▶ 查看原视频</a>
+        </div>
+        <h1>{{VIDEO_TITLE}}</h1>
+        <div class="hero-meta">
+            <span>👤 {{CHANNEL_NAME}}</span>
+            <span>📅 {{PUBLISH_DATE}}</span>
+            <span>⏱ {{DURATION}}</span>
+            <span>🎓 {{CATEGORY}}</span>
+            <span>🔗 <a href="{{VIDEO_URL}}" target="_blank">YouTube 原片</a></span>
+        </div>
     </div>
 </div>
 
@@ -334,7 +444,7 @@
         </div>
         <div class="stat-card">
             <div class="stat-icon">📊</div>
-            <div class="stat-value">{{ENGAGEMENT_RATE}}%</div>
+            <div class="stat-value">{{ENGAGEMENT_RATE}}</div>
             <div class="stat-label">点赞率</div>
         </div>
         <div class="stat-card">
@@ -350,7 +460,7 @@
         <div class="engagement-box">
             <div class="eng-circle">
                 <div class="eng-circle-inner">
-                    <div class="eng-pct">{{ENGAGEMENT_RATE}}%</div>
+                    <div class="eng-pct">{{ENGAGEMENT_RATE}}</div>
                     <div class="eng-sub">点赞率</div>
                 </div>
             </div>
@@ -365,7 +475,7 @@
     <div class="section">
         <div class="section-title">🎬 视频内容摘要</div>
         <div class="content-box">
-            <p style="color:#bbb; margin-bottom:16px; font-size:14px; line-height:1.7;">{{CONTENT_INTRO}}</p>
+            <p style="color:#d4d4d8; margin-bottom:16px; font-size:14.5px; line-height:1.8;">{{CONTENT_INTRO}}</p>
             <ul class="feature-list">
                 {{FEATURE_LIST}}
             </ul>
@@ -391,21 +501,21 @@
                 <div class="s-bar-bg"><div class="s-bar negative" style="width:{{NEGATIVE_PCT}}%"></div></div>
                 <span class="s-pct">{{NEGATIVE_PCT}}%</span>
             </div>
-            
+
             <div class="sentiment-summary">
                 <div class="s-sum-card">
                     <div class="s-emoji">😊</div>
-                    <div class="s-num">~{{POSITIVE_COUNT}}条</div>
+                    <div class="s-num">{{POSITIVE_COUNT}}</div>
                     <div class="s-desc">正面评论</div>
                 </div>
                 <div class="s-sum-card">
                     <div class="s-emoji">😐</div>
-                    <div class="s-num">~{{NEUTRAL_COUNT}}条</div>
+                    <div class="s-num">{{NEUTRAL_COUNT}}</div>
                     <div class="s-desc">中立/技术讨论</div>
                 </div>
                 <div class="s-sum-card">
                     <div class="s-emoji">😠</div>
-                    <div class="s-num">~{{NEGATIVE_COUNT}}条</div>
+                    <div class="s-num">{{NEGATIVE_COUNT}}</div>
                     <div class="s-desc">疑虑/不满</div>
                 </div>
             </div>
