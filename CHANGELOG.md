@@ -2,6 +2,12 @@
 
 ## Changelog
 
+### v6.2 (2026-12-17)
+- Added audio-to-transcript fallback workflow (`scripts/extract_audio.py` + `references/audio-workflow.md`) for YouTube videos without captions: `yt-dlp` audio → `ffprobe` validation → `FFmpeg` 16kHz float32 decode → `NumPy` memmap → `faster-whisper` (TXT/JSONL/SRT/VTT with timestamps)
+- Decoupled YouTube Data API metadata/comments from subtitle & audio extraction (`--no-api`, `--audio-file`, `--clip-seconds`, offline `HF_HUB_OFFLINE=1` support)
+- Updated `SKILL.md`, `agents/openai.yaml`, `references/configuration.md`, and `scripts/analyze_youtube.py` to match the local "芝麻开门" workflow
+- Upgraded `template.html` dark UI polish and layout alignment (synced in `816ebb5`)
+
 ### v6.1 (2026-06-15)
 - Added a Codex-compatible collector-first skill in `scripts/`, `agents/`, and `references/`
 - Added evidence-layer rules separating creator claims, demonstrations, comments, and external verification
